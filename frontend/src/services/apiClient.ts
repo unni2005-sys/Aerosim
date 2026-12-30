@@ -1,4 +1,24 @@
-const API_BASE = "/api";
+const RAW_API_ORIGIN = (import.meta.env.VITE_API_URL ?? "")
+  .trim()
+  .replace(/\/+$/, "")
+  .replace(/\/api$/i, "");
+
+export const API_BASE = RAW_API_ORIGIN ? `${RAW_API_ORIGIN}/api` : "/api";
+
+/**
+ * Resolve a backend path (either "/api/..." or "/projects/...") against VITE_API_URL.
+ * When VITE_API_URL is unset (local dev), keeps relative "/api/..." URLs for Vite's proxy.
+ */
+export function resolveApiUrl(path: string): string {
+  if (/^https?:\/\//i.test(path)) {
+    return path;
+  }
+  const normalized = path.startsWith("/") ? path : `/${path}`;
+  if (normalized.startsWith("/api/") || normalized === "/api") {
+    return RAW_API_ORIGIN ? `${RAW_API_ORIGIN}${normalized}` : normalized;
+  }
+  return `${API_BASE}${normalized}`;
+}
 
 export class ApiError extends Error {
   status: number;

@@ -3,6 +3,7 @@ import { STLLoader } from "three/examples/jsm/loaders/STLLoader.js";
 import { OBJLoader } from "three/examples/jsm/loaders/OBJLoader.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { DroneModel } from "../types/drone";
+import { resolveApiUrl } from "../services/apiClient";
 
 export interface PreparedDroneModel {
   root: THREE.Group;
@@ -14,7 +15,7 @@ export async function loadAndPrepareDroneModel(
   model: DroneModel,
   normalizeForArena = false
 ): Promise<PreparedDroneModel> {
-  const url = `${model.file_url}?v=${encodeURIComponent(model.uploaded_at)}`;
+  const url = resolveApiUrl(`${model.file_url}?v=${encodeURIComponent(model.uploaded_at)}`);
   const ext = model.file_format.toLowerCase();
   let rawRoot: THREE.Object3D;
 

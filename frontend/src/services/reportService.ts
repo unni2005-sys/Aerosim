@@ -1,4 +1,4 @@
-import { apiRequest } from "./apiClient";
+import { apiRequest, resolveApiUrl } from "./apiClient";
 
 export interface DeterministicRecommendation {
   test_code: string;
@@ -59,6 +59,6 @@ export const reportService = {
 
   getPdfDownloadUrl(projectId: string, runId?: string | null): string {
     const qs = runId ? `?run_id=${encodeURIComponent(runId)}` : "";
-    return `/api/projects/${projectId}/reports/pdf${qs}`;
+    return resolveApiUrl(`/projects/${projectId}/reports/pdf${qs}`);
   },
 };

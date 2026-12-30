@@ -13,6 +13,7 @@ import {
   XCircle,
 } from "lucide-react";
 import { useAppStore } from "../store/useAppStore";
+import { resolveApiUrl } from "../services/apiClient";
 import type { Project } from "../types/project";
 import { StatusBadge } from "../components/layout/StatusBadge";
 import { EditProjectModal } from "../components/projects/EditProjectModal";
@@ -217,7 +218,7 @@ export function Dashboard() {
                     <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-lg border border-slate-200 bg-slate-100">
                       {project.thumbnail_url ? (
                         <img
-                          src={project.thumbnail_url}
+                          src={resolveApiUrl(project.thumbnail_url)}
                           alt={project.name}
                           className="h-full w-full object-cover"
                         />

@@ -1,4 +1,4 @@
-import { apiRequest } from "./apiClient";
+import { apiRequest, resolveApiUrl } from "./apiClient";
 import type { BuiltinModelItem, DroneModel, SemanticComponentLabel } from "../types/drone";
 
 export const modelService = {
@@ -28,7 +28,7 @@ export const modelService = {
   ): Promise<DroneModel> {
     return new Promise((resolve, reject) => {
       const xhr = new XMLHttpRequest();
-      xhr.open("POST", `/api/projects/${projectId}/model`);
+      xhr.open("POST", resolveApiUrl(`/projects/${projectId}/model`));
 
       xhr.upload.onprogress = (event) => {
         if (event.lengthComputable && onProgress) {
