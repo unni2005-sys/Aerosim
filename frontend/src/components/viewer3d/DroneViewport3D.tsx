@@ -14,6 +14,7 @@ import { OBJLoader } from "three/examples/jsm/loaders/OBJLoader.js";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import type { OrbitControls as OrbitControlsImpl } from "three-stdlib";
 import { useAppStore } from "../../store/useAppStore";
+import { resolveApiUrl } from "../../services/apiClient";
 import type { CameraPreset, DroneModel, RenderMode } from "../../types/drone";
 
 export interface DroneViewportHandle {
@@ -48,7 +49,7 @@ function disposeObject3D(root: THREE.Object3D) {
 }
 
 async function loadThreeObjectFromModel(model: DroneModel): Promise<THREE.Object3D> {
-  const url = `${model.file_url}?v=${encodeURIComponent(model.uploaded_at)}`;
+  const url = resolveApiUrl(`${model.file_url}?v=${encodeURIComponent(model.uploaded_at)}`);
   const ext = model.file_format.toLowerCase();
 
   if (ext === "stl") {
